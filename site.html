@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Team Ceylon | AI & Tech for Education</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <style>
+        :root {
+            --primary: #0d6efd;
+            --secondary: #00308F;
+            --accent: #00A8CC;
+            --light: #f8f9fa;
+            --dark: #1a1a2e;
+            --gray: #6c757d;
+            --dark-blue: #0a1a35;
+            --bg-gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --card-shadow: 0 10px 30px rgba(13, 47, 116, 0.15);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --bg-color: #f8f9fa;
+            --text-color: #1a1a2e;
+            --card-bg: #ffffff;
+            --header-bg: rgba(255, 255, 255, 0.98);
+            --footer-bg: #00308F;
+            --section-bg: #ffffff;
+            --chat-button-color: #00A8CC;
+            --chat-button-hover: #008bbf;
+        }
+        .dark-mode {
+            --bg-color: #0c1b3a;
+            --text-color: #f0f0f0;
+            --card-bg: #132240;
+            --header-bg: rgba(10, 26, 53, 0.98);
+            --footer-bg: #08152a;
+            --section-bg: #0c1b3a;
+            --bg-gradient: linear-gradient(135deg, #1a4a8f, #0a1a35);
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --gray: #9ca3af;
+            --secondary: #00A8CC;
+            --primary: #008bbf;
+            --chat-button-color: #00A8CC;
+            --chat-button-hover: #008bbf;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            background: var(--bg-color);
+            transition: background 0.5s ease, color 0.5s ease;
+            overflow-x: hidden;
+        }
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--header-bg);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        .logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+        .nav-menu a:hover {
+            color: var(--accent);
+        }
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--secondary);
+        }
+        /* Hero Section */
+        .hero {
+            background: var(--bg-gradient);
+            color: white;
+            text-align: center;
+            padding: 140px 1rem 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 300%;
+            height: 300%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            top: -100%;
+            left: -100%;
+            animation: pulse 8s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1.4); opacity: 0.2; }
+            100% { transform: scale(0.8); opacity: 0.5; }
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: slideInUp 1s ease 0.2s forwards;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0;
+            animation: slideInUp 1s ease 0.5s forwards;
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            margin: 0 0.5rem;
+            animation: slideInUp 1s ease 0.8s forwards;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+        .btn:hover::before {
+            left: 100%;
+        }
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+        .btn-accent {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 6px 20px rgba(0, 168, 204, 0.3);
+        }
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        .btn-accent:hover {
+            background: #008bbf;
+            box-shadow: 0 12px 30px rgba(0, 168, 204, 0.4);
+            transform: translateY(-6px);
+        }
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 12px 30px rgba(255, 255, 255, 0.3);
+            transform: translateY(-6px);
+        }
+        /* Sections */
+        .section {
+            padding: 6rem 0;
+            background: var(--section-bg);
+            transition: background 0.5s ease;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: slideInUp 0.8s ease 0.3s forwards;
+        }
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            margin: 15px auto;
+            border-radius: 2px;
+            animation: growLine 1s ease-in-out 0.6s both;
+        }
+        @keyframes growLine {
+            0% { width: 0; }
+            100% { width: 80px; }
+        }
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 0.6s ease forwards;
+            border: 1px solid rgba(13, 47, 116, 0.1);
+        }
+        .project-card:nth-child(1) { animation-delay: 0.5s; }
+        .project-card:nth-child(2) { animation-delay: 0.7s; }
+        .project-card:nth-child(3) { animation-delay: 0.9s; }
+        .project-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(13, 47, 116, 0.2);
+            border: 1px solid var(--accent);
+        }
+        .project-img {
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+        .project-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(0deg, rgba(0, 168, 204, 0.1) 0%, transparent 100%);
+            z-index: 1;
+        }
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .project-card:hover .project-img img {
+            transform: scale(1.1);
+        }
+        .project-info {
+            padding: 1.8rem;
+        }
+        .project-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: var(--secondary);
+        }
+        .project-info p {
+            color: var(--gray);
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.2rem;
+        }
+        .tag {
+            background: #e3f2fd;
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .project-btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 168, 204, 0.2);
+            position: relative;
+            overflow: hidden;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .project-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+        .project-btn:hover::before {
+            left: 100%;
+        }
+        .project-btn:hover {
+            background: #008bbf;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 168, 204, 0.3);
+        }
+        /* About Us */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .about-text p {
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+        .about-btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 1rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 48, 143, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .about-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+        .about-btn:hover::before {
+            left: 100%;
+        }
+        .about-btn:hover {
+            background: #002366;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 48, 143, 0.3);
+        }
+        .about-img {
+            flex: 0 0 250px;
+            height: 250px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            border: 5px solid var(--accent);
+        }
+        .about-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block;
+        }
+        .about-img img:hover {
+            transform: scale(1.05);
+        }
+        /* Pricing */
+        .pricing-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .pricing-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            width: 300px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(50px);
+            border: 1px solid rgba(13, 47, 116, 0.1);
+        }
+        .pricing-card:nth-child(1) { animation: fadeInUp 0.7s ease 0.5s forwards; }
+        .pricing-card:nth-child(2) { animation: fadeInUp 0.7s ease 0.7s forwards; }
+        .pricing-card:nth-child(3) { animation: fadeInUp 0.7s ease 0.9s forwards; }
+        .pricing-card.popular {
+            border: 3px solid var(--accent);
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(0, 168, 204, 0.2);
+        }
+        .pricing-card.popular:hover {
+            transform: scale(1.1);
+        }
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border: 1px solid var(--accent);
+        }
+        .plan-name {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        .popular .plan-name {
+            color: var(--accent);
+        }
+        .plan-price {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+        .plan-price span {
+            font-size: 1rem;
+            color: var(--gray);
+            font-weight: 400;
+        }
+        .plan-features {
+            list-style: none;
+            margin: 2rem 0;
+            color: var(--text-color);
+        }
+        .plan-features li {
+            padding: 0.6rem 0;
+            border-bottom: 1px dashed #eee;
+            transition: color 0.3s ease;
+        }
+        .pricing-card:hover .plan-features li {
+            color: var(--accent);
+        }
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+        .pricing-btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 14px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            box-shadow: 0 6px 20px rgba(0, 168, 204, 0.3);
+            margin: 0;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+        }
+        .pricing-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+        .pricing-btn:hover::before {
+            left: 100%;
+        }
+        .pricing-btn:hover {
+            background: #008bbf;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 168, 204, 0.4);
+        }
+        .pricing-btn-outline {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            box-shadow: 0 6px 20px rgba(0, 168, 204, 0.2);
+        }
+        .pricing-btn-outline:hover {
+            background: var(--accent);
+            color: white;
+        }
+        /* Feedbacks */
+        .feedbacks-container {
+            max-width: 800px;
+            margin: 3rem auto 0;
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            background: var(--card-bg);
+            border: 1px solid rgba(13, 47, 116, 0.1);
+        }
+        
+        .widget-header {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: white;
+            padding: 18px 20px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+            border-radius: 12px 12px 0 0;
+        }
+        
+        .widget-header i {
+            margin-right: 8px;
+        }
+        
+        .feedback-container {
+            padding: 25px;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease-in-out;
+        }
+        
+        .feedback-item {
+            text-align: center;
+            max-width: 320px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-weight: bold;
+            color: white;
+            font-size: 18px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .user-name {
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 17px;
+        }
+        
+        .user-role {
+            font-size: 14px;
+            color: #718096;
+            margin-top: 3px;
+        }
+        
+        .rating {
+            display: flex;
+            justify-content: center;
+            margin: 12px 0;
+        }
+        
+        .star {
+            color: #fbbf24;
+            font-size: 20px;
+            margin: 0 3px;
+            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feedback-text {
+            font-size: 15px;
+            color: #4a5568;
+            line-height: 1.7;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        .navigation-dots {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 10px;
+        }
+        
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #e2e8f0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .dot.active {
+            background-color: #4facfe;
+            transform: scale(1.3);
+            box-shadow: 0 0 5px rgba(79, 172, 254, 0.5);
+        }
+        
+        .ai-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Contact */
+        .contact-form {
+            max-width: 600px;
+            margin: 3rem auto 0;
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(13, 47, 116, 0.1);
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            background: var(--bg-color);
+            color: var(--text-color);
+            transition: border 0.3s ease;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(0, 168, 204, 0.2);
+        }
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        /* Dark Mode Toggle */
+        .dark-mode-toggle {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 9998;
+            background: var(--accent);
+            color: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0, 168, 204, 0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+        .dark-mode-toggle:hover {
+            transform: rotate(360deg);
+            box-shadow: 0 8px 30px rgba(0, 168, 204, 0.4);
+            background: var(--chat-button-hover);
+        }
+        .dark-mode-toggle i {
+            transition: transform 0.3s ease;
+        }
+        .dark-mode-toggle:hover i {
+            transform: rotate(-180deg);
+        }
+        /* Support Chat Button */
+        .support-chat-button {
+            position: fixed;
+            right: 20px;
+            bottom: 90px;
+            z-index: 9998;
+            background: var(--chat-button-color);
+            color: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0, 168, 204, 0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+        .support-chat-button:hover {
+            transform: rotate(360deg);
+            box-shadow: 0 8px 30px rgba(0, 168, 204, 0.4);
+            background: var(--chat-button-hover);
+        }
+        .support-chat-button i {
+            transition: transform 0.3s ease;
+        }
+        .support-chat-button:hover i {
+            transform: rotate(-180deg);
+        }
+        /* Chat Widget */
+        #chat-container {
+            position: fixed;
+            bottom: 170px;
+            right: 20px;
+            width: 100%;
+            max-width: 280px;
+            height: 450px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            background-color: #ffffff;
+            overflow: hidden;
+            z-index: 9997;
+            transform: scale(0);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        #chat-container.active {
+            transform: scale(1);
+            opacity: 1;
+        }
+        #chat-header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 18px;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+        #bot-profile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            background-color: #fff;
+            border-bottom: 1px solid #ddd;
+            flex-direction: column;
+        }
+        #bot-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-image: url('https://i.postimg.cc/NLhprHVs/proud.png');
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        #bot-status {
+            font-size: 0.8rem;
+            color: green;
+            font-weight: bold;
+        }
+        #faq-section {
+            padding: 8px 12px;
+            background-color: #f1f5f9;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .faq-question {
+            background-color: #e2ebf5;
+            padding: 6px 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            flex: 1 1 calc(50% - 4px);
+            box-sizing: border-box;
+            text-align: center;
+            transition: background-color 0.2s ease;
+        }
+        .faq-question:hover {
+            background-color: #d0e0f0;
+        }
+        #chat-messages {
+            flex: 1;
+            padding: 12px;
+            overflow-y: auto;
+            background-color: #f9f9f9;
+            font-size: 0.9rem;
+        }
+        .message {
+            margin-bottom: 8px;
+            padding: 10px 15px;
+            border-radius: 20px;
+            max-width: 85%;
+            line-height: 1.4;
+            word-wrap: break-word;
+            font-size: 0.9rem;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeInUp 0.3s forwards;
+        }
+        .user-message {
+            background-color: #d1ecf1;
+            align-self: flex-end;
+            text-align: right;
+            border-bottom-right-radius: 5px;
+        }
+        .bot-message {
+            background-color: #e9ecef;
+            align-self: flex-start;
+            text-align: left;
+            border-bottom-left-radius: 5px;
+        }
+        .contact-link {
+            color: #0d6efd;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .contact-link:hover {
+            text-decoration: underline;
+        }
+        #chat-input {
+            display: flex;
+            border-top: 1px solid #ddd;
+            background-color: #fff;
+        }
+        #chat-input input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            outline: none;
+            font-size: 0.95rem;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+        #chat-input input:focus {
+            box-shadow: 0 0 5px rgba(13, 110, 253, 0.3);
+        }
+        #chat-input button {
+            padding: 0 12px;
+            border: none;
+            background-color: #0d6efd;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #chat-input button:hover {
+            background-color: #0b5ed7;
+        }
+        /* Send icon styling */
+        #chat-input svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+        /* Scrollbar styling */
+        #chat-messages::-webkit-scrollbar {
+            width: 5px;
+        }
+        #chat-messages::-webkit-scrollbar-thumb {
+            background-color: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .typing-animation::after {
+            content: '';
+            display: inline-block;
+            vertical-align: middle;
+            width: 6px;
+            height: 6px;
+            margin-left: 4px;
+            background: #333;
+            border-radius: 50%;
+            animation: typingDots 1.2s infinite ease-in-out both;
+        }
+        @keyframes typingDots {
+            0% {
+                transform: scale(0);
+            }
+            50% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(0);
+            }
+        }
+        /* Footer */
+        footer {
+            background: var(--footer-bg);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            transition: background 0.5s ease;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            padding: 0.5rem;
+            border-radius: 8px;
+        }
+        .footer-links a:hover {
+            color: var(--accent);
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .social-icons {
+            margin: 1.5rem 0;
+        }
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin: 0 0.8rem;
+            font-size: 1.3rem;
+            color: white;
+            transition: var(--transition);
+        }
+        .social-icons a:hover {
+            background: white;
+            color: var(--secondary);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        .footer-text {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 1.5rem;
+        }
+        /* Animations */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            .nav-menu { 
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--header-bg);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 3rem;
+                transition: left 0.4s ease;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+            .nav-menu.active { left: 0; }
+            .hero h1 { font-size: 2.5rem; }
+            .btn { display: block; margin: 0.8rem auto; width: 80%; }
+            .about-content {
+                flex-direction: column;
+            }
+            .about-text {
+                order: 2;
+                text-align: center;
+            }
+            .about-img {
+                order: 1;
+                flex: 0 0 180px;
+                height: 180px;
+                margin-bottom: 1.5rem;
+            }
+            .dark-mode-toggle {
+                right: 10px;
+                bottom: 10px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+            .support-chat-button {
+                right: 10px;
+                bottom: 80px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+            .feedbacks-container {
+                height: 350px;
+            }
+            #chat-container {
+                bottom: 160px;
+                right: 10px;
+                max-width: 280px;
+                height: 450px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <img src="https://i.postimg.cc/9fftxkB1/cropped-circle-image-1.png" alt="Team Ceylon Logo">
+                Team Ceylon
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#feedbacks">Feedbacks</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Empowering Students with AI & Tech</h1>
+            <p>We build study bots, AI assistants, websites, apps, and Telegram channels to make learning smarter and faster.</p>
+            <a href="#pricing" target="_blank" class="btn btn-outline">Join Now</a>
+            <a href="#projects" class="btn btn-accent">Explore Projects</a>
+<a href="t.me/dilakshana_1" class="btn btn-outline">Hire Our Team</a>
+        </div>
+    </section>
+    <!-- Projects -->
+    <section class="section" id="projects">
+        <div class="container">
+            <h2>Our Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="https://i.postimg.cc/5NHfd5x3/1755241003.png" alt="Study Bot">
+                    </div>
+                    <div class="project-info">
+                        <h3>Study Assistant AI</h3>
+                        <p>AI-powered assistant that explains math, science, and programming concepts in Sinhala & English.</p>
+                        <div class="tech-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Telegram API</span>
+                            <span class="tag">AI</span>
+                        </div>
+                        <a href="https://sites.google.com/view/study-assistant-ai/home" target="_blank" class="project-btn">Get Started</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="https://i.postimg.cc/dV2Pw4g8/1755241240.png" alt="AI Assistant">
+                    </div>
+                    <div class="project-info">
+                        <h3>A/L Guider Bot</h3>
+                        <p>Past papers, marking guides, and interactive quiz posts to help you study smarter for A/L exams.</p>
+                        <div class="tech-tags">
+                            <span class="tag">GPT-3</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">NLP</span>
+                        </div>
+                        <a href="https://t.me/alpastpaperz_bot" target="_blank" class="project-btn">Get Started</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="https://i.postimg.cc/T3JdCd2M/1755241391.png" alt="Web Page">
+                    </div>
+                    <div class="project-info">
+                        <h3>Pusthakalaya Bot</h3>
+                        <p>Quickly search and download PDFs with the top-rated PDF finding bot – loved by thousands!</p>
+                        <div class="tech-tags">
+                            <span class="tag">React</span>
+                            <span class="tag">Firebase</span>
+                            <span class="tag">HTML/CSS</span>
+                        </div>
+                        <a href="https://t.me/Dilakshanabutton_bot" target="_blank" class="project-btn">Get Started</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- About Us -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2>About Us</h2>
+            <div class="about-content">
+                <div class="about-img">
+                    <img src="https://i.postimg.cc/9fftxkB1/cropped-circle-image-1.png" alt="Team Ceylon">
+                </div>
+                <div class="about-text">
+                    <h3>We're Team Ceylon</h3>
+                    <p>A group of passionate Sri Lankan students and developers who believe <strong>education should be free, smart, and accessible</strong>.</p>
+                    <br>
+                    <p>Since 2021, we've built <strong>10+ Telegram bots</strong>, <strong>5 AI tools</strong>, and <strong>3 websites</strong> helping over <strong>5,000 students</strong> across Sri Lanka prepare for exams and learn faster.</p>
+                    <br>
+                    <p>Our journey started with a simple study bot in a school group. Today, our bots have five of thousands of users. We're just getting started.</p>
+                    <br>
+                    <p><strong>Mission:</strong> Use technology to make learning effortless and fun.</p>
+                    <a href="https://sites.google.com/view/get-premium-pusthakalayabot/developer" target="_blank" class="about-btn">View Developer</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+        <div class="container">
+            <h2>Pricing & Support</h2>
+            <div class="pricing-container">
+                <div class="pricing-card">
+                    <h3 class="plan-name">Free Support</h3>
+                    <div class="plan-price">Rs. 0</div>
+                    <ul class="plan-features">
+                        <li>Access to Public Bots</li>
+                        <li>Join Study Channels</li>
+                        <li>Download Past Papers</li>
+                        <li>Email Help (Slow)</li>
+                    </ul>
+                    <a href="https://t.me/dilakshanabutton_bot" target="_blank" class="pricing-btn pricing-btn-outline">Join Now</a>
+                </div>
+                <div class="pricing-card popular">
+                    <h3 class="plan-name">Premium Help</h3>
+                    <div class="plan-price">Rs. 800<span>/month</span></div>
+                    <ul class="plan-features">
+                        <li>Priority Bot Access</li>
+                        <li>1-on-1 Doubt Solving</li>
+                        <li>Custom Notes & Summaries</li>
+<li>300+ Pdfs Access</li>
+                        <li>Fast Support (Telegram)</li>
+                        <li>AI Quiz Generator</li>
+                    </ul>
+                    <a href="https://sites.google.com/view/get-premium-pusthakalayabot/home" target="_blank" class="pricing-btn">Subscribe</a>
+                </div>
+                <div class="pricing-card">
+                    <h3 class="plan-name">Institution</h3>
+                    <div class="plan-price">Rs. 5000<span>/year</span></div>
+                    <ul class="plan-features">
+                        <li>Custom Study Bot</li>
+                        <li>White-label AI Assistant</li>
+<li>500+ Pdfs Access</li>
+                        <li>Channel Management</li>
+                        <li>API Access</li>
+                        <li>Monthly Reports</li>
+                        <li>Dedicated Support</li>
+                    </ul>
+                    <a href="t.me/dilakshana_1" class="pricing-btn pricing-btn-outline">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Feedbacks -->
+    <section class="section" id="feedbacks">
+        <div class="container">
+            <h2>What Students Say</h2>
+            <div class="feedbacks-container">
+                <div class="widget-header">
+                    <i class="fas fa-graduation-cap"></i> Study AI Assistant
+                </div>
+                <div class="ai-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div id="feedback-container" class="feedback-container">
+                    <!-- Feedback will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Contact -->
+    <section class="section" id="contact">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="How can we help you?" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-accent">Send Message</button>
+            </form>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#projects">Projects</a>
+                <a href="#about">About</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#feedbacks">Feedbacks</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="social-icons">
+                <a href="https://wa.me/94774075773" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://t.me/dilakshana_1" target="_blank"><i class="fab fa-telegram"></i></a>
+                <a href="https://buymeacoffee.com/teamceylon" target="_blank"><i class="fas fa-coffee"></i></a>
+                <a href="https://github.com/ceylon-dev" target="_blank"><i class="fab fa-github"></i></a>
+            </div>
+            <p class="footer-text">© 2023 Team Ceylon</p>
+        </div>
+    </footer>
+    <!-- Dark Mode Toggle -->
+    <button class="dark-mode-toggle" id="darkModeToggle">
+        <i class="fas fa-moon"></i>
+    </button>
+    <!-- Support Chat Button -->
+    <button class="support-chat-button" id="supportChatButton">
+        <i class="fas fa-comments"></i>
+    </button>
+    <!-- Chat Widget -->
+    <div id="chat-container">
+        <div id="chat-header">AI Chat Bot</div>
+        <div id="bot-profile">
+            <div id="bot-image"></div>
+            <div id="bot-status">Active</div>
+        </div>
+        <div id="faq-section">
+            <div class="faq-question" onclick="sendFAQ('Contact Admin?')">Contact Admin?</div>
+            <div class="faq-question" onclick="sendFAQ('Are You AI Bot?')">Are You AI Bot?</div>
+            <div class="faq-question" onclick="sendFAQ('Privacy Policy?')">Privacy Policy?</div>
+        </div>
+        <div id="chat-messages"></div>
+        <div id="chat-input">
+            <input type="text" id="userInput" placeholder="Type your message...">
+            <button onclick="sendMessage()">
+                <!-- Simple SVG send icon -->
+                <svg viewBox="0 0 24 24">
+                    <path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+    <script>
+        // Mobile Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        // Smooth Scrolling
+        document.querySelectorAll('.nav-menu a, .btn').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                window.scrollTo({
+                    top: target.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                if (navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                }
+            });
+        });
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+        // Check for saved user preference
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            body.classList.add('dark-mode');
+            darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+        darkModeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            if (body.classList.contains('dark-mode')) {
+                localStorage.setItem('darkMode', 'enabled');
+                darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                localStorage.setItem('darkMode', 'disabled');
+                darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+        });
+        // Support Chat Button
+        const supportChatButton = document.getElementById('supportChatButton');
+        const chatContainer = document.getElementById('chat-container');
+        supportChatButton.addEventListener('click', () => {
+            chatContainer.classList.toggle('active');
+            if (chatContainer.classList.contains('active')) {
+                // Send welcome message when chat is opened
+                setTimeout(() => {
+                    const welcomeMsg = "Hello! I'm your AI assistant. How can I help you today?";
+                    appendMessage(welcomeMsg, 'bot');
+                }, 300);
+            }
+        });
+        // Chat Functionality
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const userText = input.value.trim();
+            if (userText === '') return;
+            appendMessage(userText, 'user');
+            input.value = '';
+            showTypingAnimation().then(() => {
+                const botResponse = getBotResponse(userText);
+                appendMessage(botResponse, 'bot');
+            });
+        }
+        function sendFAQ(question) {
+            appendMessage(question, 'user');
+            showTypingAnimation().then(() => {
+                const botResponse = getBotResponse(question);
+                appendMessage(botResponse, 'bot');
+            });
+        }
+        function showTypingAnimation() {
+            const typingDiv = document.createElement('div');
+            typingDiv.classList.add('message', 'bot-message', 'typing-animation');
+            typingDiv.textContent = 'Typing';
+            document.getElementById('chat-messages').appendChild(typingDiv);
+            document.getElementById('chat-messages').scrollTop = document.getElementById('chat-messages').scrollHeight;
+            return new Promise(resolve => {
+                setTimeout(() => {
+                    document.getElementById('chat-messages').removeChild(typingDiv);
+                    resolve();
+                }, 2000); // 2 seconds typing animation
+            });
+        }
+        function appendMessage(text, sender) {
+            const messagesContainer = document.getElementById('chat-messages');
+            const msgDiv = document.createElement('div');
+            msgDiv.classList.add('message');
+            msgDiv.classList.add(sender === 'user' ? 'user-message' : 'bot-message');
+            if (sender === 'bot') {
+                if (text.startsWith("Contact Admin")) {
+                    msgDiv.innerHTML = "Contact Admin <a href='https://t.me/dilakshana_1'  target='_blank'>here</a>. Thank You!";
+                } else if (text.startsWith("Of Course!")) {
+                    msgDiv.innerHTML = "Of Course! I'm AI Modular Bot. Developed by <a href='https://t.me/dilakshana_1'  target='_blank'>Team Ceylon Web Developer</a>. Thank You!";
+                } else if (text.startsWith("Read Our Privacy Policy")) {
+                    msgDiv.innerHTML = "Read Our Privacy Policy <a href='https://sites.google.com/view/get-premium-pusthakalayabot/privacy-policy?authuser=0' target='_blank'>here</a>. Thank You!";
+                } else if (text.startsWith("Sorry!")) {
+                    msgDiv.innerHTML = "Sorry! I can't solve this. <a href='https://t.me/dilakshana_1' target='_blank' class='contact-link'>Contact Admin</a>";
+                } else if (
+                    text.toLowerCase().startsWith("hello") ||
+                    text.toLowerCase().startsWith("hi") ||
+                    text.toLowerCase().startsWith("good morning") ||
+                    text.toLowerCase().startsWith("thank you") ||
+                    text.toLowerCase().startsWith("you are good")
+                ) {
+                    msgDiv.textContent = text;
+                } else if (!text.includes("Thank You!")) {
+                    msgDiv.innerHTML = text + " Thank You!";
+                } else {
+                    msgDiv.textContent = text;
+                }
+            } else {
+                msgDiv.textContent = text;
+            }
+            messagesContainer.appendChild(msgDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+        function getBotResponse(input) {
+            const lowerInput = input.toLowerCase();
+            if (lowerInput.includes("hello") || lowerInput.includes("hi")) {
+                return "Hello! How can I assist you today?";
+            } else if (lowerInput.includes("how are you")) {
+                return "I'm just a bot, but I'm doing great! Thanks for asking.";
+            } else if (lowerInput.includes("bye")) {
+                return "Goodbye! Feel free to reach out anytime.";
+            } else if (lowerInput.includes("return policy")) {
+                return "We offer a 30-day return policy from the date of delivery.";
+            } else if (lowerInput.includes("track my order")) {
+                return "You can track your order using the tracking number sent to your email.";
+            } else if (lowerInput.includes("international shipping")) {
+                return "Yes, we offer international shipping to most countries!";
+            } else if (lowerInput.includes("can u help me")) {
+                return "Yes Definitely!";
+            } else if (lowerInput.includes("when will my order arrive")) {
+                return "Estimated delivery time is 5-7 business days within your country.";
+            } else if (lowerInput.includes("how make my payment")) {
+                return "Go to top of the site. We added all information about Payment.";
+            } else if (lowerInput.includes("how to get user id")) {
+                return "Make your payment to the bank account given by Admin. After that, Admin will send your ID.";
+            } else if (lowerInput.includes("why ban my id") || lowerInput.includes("why ban my promo code")) {
+                return "Please Send Your Id...";
+            } else if (lowerInput.length === 6 && !isNaN(lowerInput)) {
+                return "The ID used many phone numbers to login. Because admin banned your account. Read our privacy policy.";
+            } else if (lowerInput.length === 6 && /^[a-z]+$/.test(lowerInput)) {
+                return "The ID used many phone numbers to login. Because admin banned your account. Read our privacy policy.";
+            } else if (lowerInput.includes("contact admin")) {
+                return "Contact Admin";
+            } else if (lowerInput.includes("are you ai bot")) {
+                return "Of Course! I'm AI Modular Bot. Developed by Team Ceylon Web Developer.";
+            } else if (lowerInput.includes("privacy policy")) {
+                return "Read Our Privacy Policy";
+            } else if (lowerInput.includes("good morning")) {
+                return "Good Morning Dear";
+            } else if (lowerInput.includes("thank you") || lowerInput.includes("you are welcome")) {
+                return "Thank You! You are welcome";
+            } else {
+                return "Sorry! I can't solve this.";
+            }
+        }
+        // Allow pressing Enter to send message
+        document.getElementById('userInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+        // Feedback Widget
+        const feedbackContainer = document.getElementById('feedback-container');
+        
+        // Array of feedbacks with Sri Lankan names and student roles
+        const feedbacks = [
+            {
+                name: "Amal Perera",
+                role: "University Student",
+                text: "Study AI has transformed my revision process. It breaks down complex topics into easy-to-understand concepts that actually stick!",
+                rating: 5
+            },
+            {
+                name: "Nimali Fernando",
+                role: "A/L Student",
+                text: "The AI tutor helps me practice past paper questions with instant feedback. My grades have improved by two bands since I started using it!",
+                rating: 4
+            },
+            {
+                name: "Samantha Wijesinghe",
+                role: "Medical Student",
+                text: "As a med student, I need quick access to complex information. Study AI summarizes research papers and creates flashcards for me!",
+                rating: 5
+            },
+            {
+                name: "Chaminda Rathnayake",
+                role: "Engineering Student",
+                text: "The step-by-step math problem solving is incredible. It doesn't just give answers but teaches me the methodology behind solutions.",
+                rating: 4
+            },
+            {
+                name: "Priyani Silva",
+                role: "O/L Student",
+                text: "I used to struggle with science, but Study AI makes learning fun with interactive quizzes and personalized study plans tailored to my pace.",
+                rating: 5
+            },
+            {
+                name: "Rajiv Gunawardena",
+                role: "Postgraduate Researcher",
+                text: "For academic writing and research, this AI is indispensable. It helps organize my thoughts and suggests relevant scholarly references.",
+                rating: 5
+            },
+            {
+                name: "Anjalee Bandara",
+                role: "Teacher",
+                text: "I recommend Study AI to all my students. It's like having a 24/7 tutor that adapts to each student's learning style and needs.",
+                rating: 5
+            },
+            {
+                name: "Dinuka Silva",
+                role: "Campus Student",
+                text: "The AI Assistant is incredibly helpful for my campus studies. Complex concepts are now easy to understand. Thank You!",
+                rating: 4
+            },
+            {
+                name: "Tharushi Rajapaksha",
+                role: "College Student",
+                text: "Thank you your service! Team Ceylon. Your AI assistant has made my studies so much easier.",
+                rating: 5
+            },
+            {
+                name: "Malith Fernando",
+                role: "Technical Student",
+                text: "Bot Patta! This study bot is amazing. It's like having a personal tutor available 24/7.",
+                rating: 5
+            },
+            {
+                name: "Kasun Perera",
+                role: "University Student",
+                text: "I really love the bot! It has transformed the way I study. Thank you so much, Team Ceylon!",
+                rating: 5
+            }
+        ];
+
+        // Current feedback index
+        let currentIndex = 0;
+        
+        // Function to create stars based on rating
+        function createStars(rating) {
+            let stars = '';
+            for (let i = 0; i < 5; i++) {
+                if (i < rating) {
+                    stars += '<span class="star"><i class="fas fa-star"></i></span>';
+                } else {
+                    stars += '<span class="star"><i class="far fa-star"></i></span>';
+                }
+            }
+            return stars;
+        }
+        
+        // Function to generate initials from name
+        function getInitials(name) {
+            return name.split(' ').map(part => part[0]).join('').toUpperCase();
+        }
+        
+        // Function to display feedback
+        function displayFeedback(index) {
+            const feedback = feedbacks[index];
+            const initials = getInitials(feedback.name);
+            
+            feedbackContainer.innerHTML = `
+                <div class="feedback-item">
+                    <div class="user-info">
+                        <div class="user-avatar">${initials}</div>
+                        <div>
+                            <div class="user-name">${feedback.name}</div>
+                            <div class="user-role">${feedback.role}</div>
+                        </div>
+                    </div>
+                    <div class="rating">${createStars(feedback.rating)}</div>
+                    <div class="feedback-text">"${feedback.text}"</div>
+                </div>
+                <div class="navigation-dots">
+                    ${feedbacks.map((_, i) => `<div class="dot ${i === index ? 'active' : ''}" onclick="goToFeedback(${i})"></div>`).join('')}
+                </div>
+            `;
+        }
+        
+        // Function to go to specific feedback
+        function goToFeedback(index) {
+            currentIndex = index;
+            feedbackContainer.style.opacity = '0';
+            
+            setTimeout(() => {
+                displayFeedback(currentIndex);
+                feedbackContainer.style.opacity = '1';
+            }, 250);
+        }
+        
+        // Initialize with first feedback
+        displayFeedback(currentIndex);
+        
+        // Change feedback every 3 seconds
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % feedbacks.length;
+            feedbackContainer.style.opacity = '0';
+            
+            setTimeout(() => {
+                displayFeedback(currentIndex);
+                feedbackContainer.style.opacity = '1';
+            }, 500);
+        }, 5000);
+        
+        // Animation on scroll
+        const animateOnScroll = () => {
+            document.querySelectorAll('.project-card, .pricing-card').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+                    el.style.opacity = 1;
+                }
+            });
+        };
+        window.addEventListener('load', animateOnScroll);
+        window.addEventListener('scroll', animateOnScroll);
+    </script>
+</body>
+</html>
